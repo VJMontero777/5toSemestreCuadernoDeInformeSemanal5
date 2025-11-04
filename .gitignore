@@ -1,0 +1,18 @@
+# entornos
+.venv/
+venv/
+env/
+
+# cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# salida generada
+static/out.png
+
+# (opcional) si no quieres versionar modelos pesados, descomenta:
+# model.pkl
+# scaler.pkl
+# feature_config.json

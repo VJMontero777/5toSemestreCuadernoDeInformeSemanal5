@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pronóstico de Consumo Eléctrico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>⚡ Pronóstico de Consumo Eléctrico</h1>
+      <span class="badge">+24 h</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">Carga tu archivo</h2>
+      <p class="muted">
+        Sube un CSV con consumo horario (p. ej. <code>AEP_hourly.csv</code>). El modelo ya está entrenado.
+      </p>
+
+      <form class="uploader" action="/" method="post" enctype="multipart/form-data">
+        <label class="file">
+          <input type="file" name="file" accept=".csv" required id="fileInput">
+          <span id="fileLabel">Seleccionar archivo CSV</span>
+        </label>
+        <button class="btn" type="submit" id="submitBtn" disabled>Generar pronóstico</button>
+      </form>
+
+      {% if msg %}
+      <div class="alert {{ 'ok' if 'Error' not in msg else 'err' }}">{{ msg }}</div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-title space">
+        <h2>Gráfico</h2>
+        <small class="muted">Últimas 24h (real) + Próximas 24h (pred)</small>
+      </div>
+
+      <div class="plot-area">
+        {% if plot_url %}
+          <img src="{{ plot_url }}" alt="Pronóstico 24 horas" />
+        {% else %}
+          <div class="placeholder">
+            <div class="icon">📈</div>
+            <p class="muted">Aún no hay gráfico. Sube un CSV y haz clic en “Generar pronóstico”.</p>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Hecho con Flask + scikit-learn • SENATI</small>
+    </div>
+  </footer>
+
+  <script>
+    // UX: mostrar nombre del archivo y habilitar botón
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const submitBtn = document.getElementById('submitBtn');
+
+    fileInput.addEventListener('change', () => {
+      const name = fileInput.files?.[0]?.name || 'Seleccionar archivo CSV';
+      fileLabel.textContent = name;
+      submitBtn.disabled = !fileInput.files?.length;
+    });
+  </script>
+</body>
+</html>

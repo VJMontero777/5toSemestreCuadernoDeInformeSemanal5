@@ -1,0 +1,12 @@
+{
+  "feature_cols": [
+    "hour",
+    "dow",
+    "month",
+    "lag_1",
+    "lag_24",
+    "lag_168",
+    "roll_mean_24",
+    "roll_mean_168"
+  ]
+}
